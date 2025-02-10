@@ -10,7 +10,7 @@ import {
   StatusBar,
   Platform,
   KeyboardAvoidingView,
-ScrollView,
+  ScrollView,
   Alert,
 } from 'react-native';
 
@@ -60,7 +60,9 @@ const CreateNewGroup: React.FC = memo(() => {
   const handleAddMember = useCallback(async () => {
     if (newMember) {
       try {
+        console.log('Searching for user:', newMember);
         const user = await searchUser(newMember);
+        console.log('Search result:', user);
         if (user) {
           if (!members.some(member => member.id === user.id)) {
             setMembers([...members, { id: user.id, name: user.name }]);

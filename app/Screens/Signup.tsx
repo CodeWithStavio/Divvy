@@ -309,18 +309,27 @@ const Signup: React.FC = memo(() => {
         </Text>
       </TouchableOpacity>
       {showDatePicker && (
-        <DateTimePicker
-          value={dateOfBirth || new Date()}
-          mode="date"
-          display="spinner"
-          onChange={(event, selectedDate) => {
-            if (selectedDate) {
-              setDateOfBirth(selectedDate);
-            }
-          }}
-          textColor={theme.text}
-          style={{ backgroundColor: theme.primary }}
-        />
+        <View style={{ alignItems: 'center', marginTop: 10 }}>
+          <View style={{ 
+            backgroundColor: theme.primary, 
+            borderRadius: 20, 
+            overflow: 'hidden', 
+            padding: 10 
+          }}>
+            <DateTimePicker
+              value={dateOfBirth || new Date()}
+              mode="date"
+              display="spinner"
+              onChange={(event, selectedDate) => {
+                if (selectedDate) {
+                  setDateOfBirth(selectedDate);
+                }
+              }}
+              textColor={theme.text}
+              style={{ backgroundColor: theme.primary }}
+            />
+          </View>
+        </View>
       )}
       {showDatePicker && (
         <TouchableOpacity
@@ -340,13 +349,15 @@ const Signup: React.FC = memo(() => {
   );
 
   const generateUsernameSuggestions = async (name: string) => {
-    const suggestions = [
+    const baseSuggestions = [
       name.toLowerCase().replace(/\s/g, ''),
       `${name.toLowerCase().replace(/\s/g, '')}${Math.floor(Math.random() * 1000)}`,
       `${name.toLowerCase().split(' ')[0]}${Math.floor(Math.random() * 1000)}`,
       `${name.toLowerCase().charAt(0)}${name.toLowerCase().split(' ')[1] || ''}${Math.floor(Math.random() * 1000)}`,
       `${name.toLowerCase().replace(/\s/g, '')}_${Math.floor(Math.random() * 1000)}`,
     ];
+
+    const suggestions = baseSuggestions.filter(suggestion => suggestion.length >= 8);
 
     const validSuggestions = await Promise.all(
       suggestions.map(async (suggestion) => {
@@ -360,7 +371,7 @@ const Signup: React.FC = memo(() => {
 
   const handleUsernameChange = async (text: string) => {
     setUsername(text);
-    if (text.length > 0) {
+    if (text.length >= 8) {
       const isAvailable = await isUsernameAvailable(text);
       setIsUsernameValid(isAvailable);
     } else {
@@ -382,7 +393,7 @@ const Signup: React.FC = memo(() => {
           }]}
           value={username}
           onChangeText={handleUsernameChange}
-          placeholder="Username"
+          placeholder="Username (at least 8 characters)"
           placeholderTextColor="#6B7280"
           keyboardAppearance="dark"
         />
@@ -390,11 +401,21 @@ const Signup: React.FC = memo(() => {
           <Ionicons
             name={isUsernameValid ? 'checkmark-circle' : 'close-circle'}
             size={24}
-            color={isUsernameValid ? '#f7a600' : '#f7a600'}
+            color={isUsernameValid ? '#00FF00' : '#FF0000'}
             style={{ position: 'absolute', right: 15, top: 15 }}
           />
         )}
       </View>
+      {username.length > 0 && username.length < 8 && (
+        <Text style={[commonTextStyle, { color: '#FF0000', marginBottom: 10 }]}>
+          Username must be at least 8 characters long
+        </Text>
+      )}
+      {isUsernameValid === false && (
+        <Text style={[commonTextStyle, { color: '#FF0000', marginBottom: 10 }]}>
+          Username is already taken
+        </Text>
+      )}
       {suggestedUsernames.length > 0 && (
         <View style={{ marginTop: 10 }}>
           <Text style={[commonTextStyle, { color: theme.text, marginBottom: 5 }]}>Suggested usernames:</Text>

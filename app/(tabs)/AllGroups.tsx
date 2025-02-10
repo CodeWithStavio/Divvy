@@ -130,8 +130,8 @@ const AllGroupsScreen: React.FC = memo(() => {
               fontFamily: 'PoppinsSemiBold',
             },
             headerLeft: () => (
-              <TouchableOpacity onPress={() => router.back()} style={{ marginLeft: 15 }}>
-                <Ionicons name="close" size={24} color={theme.text} />
+              <TouchableOpacity onPress={() => router.back()}>
+                <Ionicons name="arrow-back" size={24} color={theme.text} style={{ marginLeft: 15 }} />
               </TouchableOpacity>
             ),
             headerRight: () => (

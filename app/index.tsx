@@ -5,7 +5,7 @@ import React, { useEffect, useState, memo } from 'react';
 
 import { app } from '../firebaseConfig';
 
-import { Container } from '~/components/Container';
+import { Container } from '~/components/General/Container';
 
 SplashScreen.preventAutoHideAsync();
 

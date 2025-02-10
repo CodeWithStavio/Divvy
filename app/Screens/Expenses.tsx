@@ -247,25 +247,34 @@ const Expenses: React.FC = memo(() => {
         </Text>
       </TouchableOpacity>
       {showDatePicker && (
-        <DateTimePicker
-          value={date}
-          mode="date"
-          display="spinner"
-          onChange={(event, selectedDate) => {
-            if (event.type === 'set') {
-              setDate(selectedDate || date);
-              setShowDatePicker(Platform.OS === 'ios');
-            } else {
-              setShowDatePicker(false);
-            }
-          }}
-          textColor={theme.text}
-          style={{ backgroundColor: theme.primary }}
-        />
+        <View style={{ alignItems: 'center', marginTop: 10 }}>
+          <View style={{ 
+            backgroundColor: theme.primary, 
+            borderRadius: 20, 
+            overflow: 'hidden', 
+            padding: 10 
+          }}>
+            <DateTimePicker
+              value={date}
+              mode="date"
+              display="spinner"
+              onChange={(event, selectedDate) => {
+                if (event.type === 'set') {
+                  setDate(selectedDate || date);
+                  setShowDatePicker(Platform.OS === 'ios');
+                } else {
+                  setShowDatePicker(false);
+                }
+              }}
+              textColor={theme.text}
+              style={{ backgroundColor: theme.primary }}
+            />
+          </View>
+        </View>
       )}
     </View>
-  );  
-
+  );
+  
   const PayerModal = () => {
     const [modalPayers, setModalPayers] = useState<{ [key: string]: number }>(payers);
 

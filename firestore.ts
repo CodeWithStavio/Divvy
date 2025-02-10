@@ -58,6 +58,16 @@ export interface Settlement {
   createdAt: Date;
 }
 
+export interface Activity {
+  id: string;
+  description: string;
+  date: string;
+  amount: number;
+  icon: string;
+  groupName: string;
+}
+
+
 // Helper function to generate group code
 function generateGroupCode(): string {
   const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
@@ -90,17 +100,21 @@ export const deleteUser = async (userId: string): Promise<void> => {
   await deleteDoc(docRef);
 };
 
-export const searchUser = async (searchTerm: string): Promise<{ id: string; name: string } | null> => {
-  const usersQuery = query(
-    collection(db, 'Users'),
-    where('fullName', '==', searchTerm)
-  );
-  const querySnapshot = await getDocs(usersQuery);
-  if (!querySnapshot.empty) {
-    const userDoc = querySnapshot.docs[0];
-    return { id: userDoc.id, name: userDoc.data().fullName };
+export const searchUser = async (username: string) => {
+  try {
+    const userQuery = query(collection(db, 'Users'), where('username', '==', username));
+    const querySnapshot = await getDocs(userQuery);
+    if (!querySnapshot.empty) {
+      const userDoc = querySnapshot.docs[0];
+      const userData = userDoc.data();
+      return { id: userDoc.id, name: userData.fullName, ...userData };
+    } else {
+      return null;
+    }
+  } catch (error) {
+    console.error('Error searching for user:', error);
+    throw error;
   }
-  return null;
 };
 
 export const isUsernameAvailable = async (username: string): Promise<boolean> => {

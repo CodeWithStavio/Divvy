@@ -186,7 +186,7 @@ const ProfileSettings: React.FC = () => {
           },
           headerLeft: () => (
             <TouchableOpacity onPress={() => router.back()}>
-              <Ionicons name="arrow-back" size={24} color={theme.text} style={{ marginLeft: 12 }} />
+              <Ionicons name="arrow-back" size={24} color={theme.text} style={{ marginLeft: 15 }} />
             </TouchableOpacity>
           ),
         }} 
