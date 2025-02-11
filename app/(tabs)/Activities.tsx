@@ -10,6 +10,7 @@ import {
   FlatList,
   ActivityIndicator,
   TextInput,
+  Platform,
 } from 'react-native';
 import Animated, {
   FadeInRight,
@@ -156,7 +157,10 @@ const AllRecentActivitiesScreen: React.FC = () => {
         ]}
         className="rounded-b-[50px] md:rounded-b-[80px]"
       />
-      <View className="flex-1 px-4 py-20 md:px-6 md:py-10">
+      <View 
+        className="flex-1 px-4 py-20 md:px-6 md:py-10"
+        style={{ marginTop: Platform.OS === 'android' ? 40 : 0 }}
+      >
         <View style={{ backgroundColor: theme.primary }} className="rounded-2xl p-4 mb-4 shadow-md">
           <View style={{ backgroundColor: theme.primary }} className="rounded-2xl flex-row items-center">
             <Ionicons name="search" size={24} color={theme.text} style={{ marginLeft: 15 }} />

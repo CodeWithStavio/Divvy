@@ -81,8 +81,8 @@ const CreateNewGroup: React.FC = memo(() => {
   }, [newMember, members]);
 
   const handleRemoveMember = useCallback((index: number) => {
-    setMembers(members.filter((_, i) => i !== index));
-  }, [members]);
+    setMembers(prevMembers => prevMembers.filter((_, i) => i !== index));
+  }, []);
 
   const renderInputField = useCallback((label: string, value: string, setter: (text: string) => void, placeholder: string) => (
     <View style={{ marginBottom: 25 }}>
@@ -193,10 +193,10 @@ const CreateNewGroup: React.FC = memo(() => {
 
   const renderContent = useCallback(() => (
     <ScrollView 
-      style={{ flexGrow: 1 }} 
+      style={{ flexGrow: 1, backgroundColor: theme.secondary }} 
       contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 24, paddingBottom: 36 }}
     >
-      <View className="flex-1">
+      <View className="flex-1 mt-10">
         {renderInputField('Group Name', groupName, setGroupName, 'Enter group name...')}
         {renderGroupTypeSelection()}
         {renderAddMembers()}
@@ -235,7 +235,7 @@ const CreateNewGroup: React.FC = memo(() => {
       <SafeAreaView style={{ flex: 1, backgroundColor: theme.secondary }}>
         <KeyboardAvoidingView
           behavior={Platform.OS === "ios" ? "padding" : "height"}
-          style={{ flex: 1 }}
+          style={{ flex: 1, backgroundColor: theme.secondary }}
         >
           {renderContent()}
         </KeyboardAvoidingView>

@@ -14,6 +14,7 @@ import {
   Switch,
   Alert,
   StyleSheet,
+  Platform,
 } from 'react-native';
 import Animated, {
   FadeInRight,
@@ -198,7 +199,10 @@ const ProfileSettings: React.FC = () => {
         ]}
         className="rounded-b-[50px] md:rounded-b-[80px]"
       />
-      <ScrollView className="flex-1 px-4 py-20 md:px-6 md:py-10">
+      <ScrollView 
+        className="flex-1 px-4 py-20 md:px-6 md:py-10"
+        style={{ marginTop: Platform.OS === 'android' ? 40 : 0 }}
+      >
         {renderSection("Profile Information", (
           <>
             {renderProfileInfo("person", user?.fullName || 'Loading...')}
