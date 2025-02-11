@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as Clipboard from 'expo-clipboard';
 import { Stack, useRouter } from 'expo-router';
-import { onSnapshot, query, collection, where } from 'firebase/firestore';
+import { onSnapshot, query, collection, where, doc, deleteDoc, updateDoc, arrayRemove, getDoc } from 'firebase/firestore';
 import React, { useState, memo, useEffect } from 'react';
 import {
   View,
@@ -48,6 +48,65 @@ const AllGroupsScreen: React.FC = memo(() => {
     }
   }, []);
 
+  const handleDeleteGroup = async (groupId: string) => {
+    const user = auth.currentUser;
+    if (user) {
+      const groupDocRef = doc(db, 'Groups', groupId);
+      const groupSnap = await getDoc(groupDocRef);
+
+      if (!groupSnap.exists()) {
+        Alert.alert('Error', 'Group not found');
+        return;
+      }
+
+      const groupData = groupSnap.data() as Group;
+
+      if (groupData.createdBy === user.uid) {
+        // User is the creator, prompt for group deletion
+        Alert.alert(
+          'Confirm Delete',
+          'Since you are the main admin, the group will be deleted and its members will be exited automatically.',
+          [
+            { text: 'Cancel', style: 'cancel' },
+            { text: 'Yes', onPress: async () => {
+              try {
+                await deleteDoc(groupDocRef);
+                setGroups(groups.filter(group => group.id !== groupId));
+                Alert.alert('Success', 'Group deleted successfully.');
+              } catch (error) {
+                Alert.alert('Error', 'Failed to delete the group. Please try again.');
+              }
+            }},
+          ],
+          { cancelable: true }
+        );
+      } else {
+        // User is a member, remove them from the group
+        try {
+          await updateDoc(groupDocRef, {
+            members: arrayRemove(user.uid)
+          });
+          setGroups(groups.filter(group => group.id !== groupId));
+          Alert.alert('Success', 'You have exited the group.');
+        } catch (error) {
+          Alert.alert('Error', 'Failed to exit the group. Please try again.');
+        }
+      }
+    }
+  };
+
+  const confirmDeleteGroup = (groupId: string) => {
+    Alert.alert(
+      'Confirm Exit',
+      'Are you sure you want to exit this group? \n \n All associated activities will be deleted.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'Yes', onPress: () => handleDeleteGroup(groupId) },
+      ],
+      { cancelable: true }
+    );
+  };
+
   const backgroundStyle = useAnimatedStyle(() => ({
     transform: [
       {
@@ -78,18 +137,25 @@ const AllGroupsScreen: React.FC = memo(() => {
           <Text style={{ color: theme.text }}>{item.members.length} members</Text>
         </View>
       </View>
-      <TouchableOpacity
-        onPress={async () => {
-          await Clipboard.setStringAsync(item.code);
-          Alert.alert('Copied!', `Group code ${item.code} has been copied to clipboard.`);
-        }}
-      >
-        <View style={{ backgroundColor: theme.accent }} className="rounded-lg p-2">
-          <Text style={{ color: theme.primary, fontFamily: 'PoppinsSemiBold' }} className="text-sm">
-            Code: {item.code}
-          </Text>
-        </View>
-      </TouchableOpacity>
+      <View className="flex-row items-center">
+        <TouchableOpacity
+          onPress={async () => {
+            await Clipboard.setStringAsync(item.code);
+            Alert.alert('Copied!', `Group code ${item.code} has been copied to clipboard.`);
+          }}
+        >
+          <View style={{ backgroundColor: theme.accent }} className="rounded-lg p-2 mr-2">
+            <Text style={{ color: theme.primary, fontFamily: 'PoppinsSemiBold' }} className="text-sm">
+              Code: {item.code}
+            </Text>
+          </View>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => confirmDeleteGroup(item.id)}
+        >
+          <Ionicons name="trash" size={24} color={theme.accent} />
+        </TouchableOpacity>
+      </View>
     </Animated.View>
   );
 

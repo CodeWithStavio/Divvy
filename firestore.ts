@@ -1,4 +1,4 @@
-import { collection, addDoc, getDoc, updateDoc, deleteDoc, doc, query, where, getDocs, writeBatch } from 'firebase/firestore';
+import { collection, addDoc, getDoc, updateDoc, deleteDoc, doc, query, where, getDocs, writeBatch, arrayRemove } from 'firebase/firestore';
 
 import { db } from './firebaseConfig';
 
@@ -144,9 +144,26 @@ export const updateGroup = async (groupId: string, data: Partial<Group>): Promis
   await updateDoc(docRef, data);
 };
 
-export const deleteGroup = async (groupId: string): Promise<void> => {
-  const docRef = doc(db, 'Groups', groupId);
-  await deleteDoc(docRef);
+export const deleteGroup = async (groupId: string, userId: string): Promise<void> => {
+  const groupDocRef = doc(db, 'Groups', groupId);
+  const groupSnap = await getDoc(groupDocRef);
+
+  if (!groupSnap.exists()) {
+    throw new Error('Group not found');
+  }
+
+  const groupData = groupSnap.data() as Group;
+
+  if (groupData.createdBy === userId) {
+    // User is the creator, delete the group
+    await deleteDoc(groupDocRef);
+    // Optionally, you can remove all members from the group here
+  } else {
+    // User is a member, remove them from the group
+    await updateDoc(groupDocRef, {
+      members: arrayRemove(userId)
+    });
+  }
 };
 
 export const getUserGroups = async (userId: string): Promise<Group[]> => {

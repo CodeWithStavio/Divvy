@@ -158,20 +158,18 @@ const Login: React.FC = () => {
       }
 
       if (!userCredential.user.emailVerified) {
-        await Firebase.sendEmailVerification(userCredential.user);
-        Alert.alert(
-          'Email Not Verified',
-          'Please verify your email before logging in. A new verification email has been sent.',
-          [{ text: 'OK', onPress: () => Firebase.signOut(auth) }]
-        );
-      } else {
-        if (rememberPassword) {
-          await SecureStore.setItemAsync('userCredentials', JSON.stringify({ identifier, password }));
-        } else {
-          await SecureStore.deleteItemAsync('userCredentials');
-        }
-        router.replace('../(tabs)/MainScreen');
+        await Firebase.signOut(auth);
+        Alert.alert('Email Verification Required', 'Please verify your email before logging in.');
+        setLoading(false);
+        return;
       }
+
+      if (rememberPassword) {
+        await SecureStore.setItemAsync('userCredentials', JSON.stringify({ identifier, password }));
+      } else {
+        await SecureStore.deleteItemAsync('userCredentials');
+      }
+      router.replace('../(tabs)/MainScreen');
     } catch (error) {
       console.error(error);
       Alert.alert('Login Error', 'Invalid username/email or password. Please try again.');
