@@ -18,7 +18,7 @@ import {
   Alert,
 } from 'react-native';
 
-import { useTheme } from '../../ThemeContext';
+import { useTheme } from '../../utils/ThemeContext';
 
 interface TypewriterTextProps {
   text: string;

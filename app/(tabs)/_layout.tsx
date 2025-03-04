@@ -4,7 +4,7 @@ import { Tabs } from 'expo-router';
 import React from 'react';
 import { View, TouchableOpacity, Dimensions, Platform } from 'react-native';
 
-import { useTheme } from '../../ThemeContext';
+import { useTheme } from '../../utils/ThemeContext';
 
 const { height: SCREEN_HEIGHT } = Dimensions.get('window');
 const IS_SMALL_DEVICE = SCREEN_HEIGHT < 700;

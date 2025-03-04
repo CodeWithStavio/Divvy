@@ -14,7 +14,7 @@ import {
   Alert,
 } from 'react-native';
 
-import { useTheme } from '../../ThemeContext';
+import { useTheme } from '../../utils/ThemeContext';
 import { auth } from '../../firebaseConfig';
 import { createGroup, searchUser } from '../../firestore';
 

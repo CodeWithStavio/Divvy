@@ -23,7 +23,7 @@ import Animated, {
   interpolate,
 } from 'react-native-reanimated';
 
-import { useTheme } from '../../ThemeContext';
+import { useTheme } from '../../utils/ThemeContext';
 import { auth, db } from '../../firebaseConfig';
 import { Group } from '../../firestore';
 

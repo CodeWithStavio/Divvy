@@ -23,7 +23,7 @@ import {
   Switch,
 } from 'react-native';
 
-import { useTheme } from '../../ThemeContext';
+import { useTheme } from '../../utils/ThemeContext';
 import { db } from '../../firebaseConfig';
 
 const TypewriterText: React.FC<{ text: string; delay?: number; style?: TextStyle }> = ({ text, delay = 100, style }) => {

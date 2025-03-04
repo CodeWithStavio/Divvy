@@ -1,7 +1,7 @@
 import '../global.css';
 import { Stack } from 'expo-router';
 
-import { ThemeProvider } from '../ThemeContext';
+import { ThemeProvider } from '../utils/ThemeContext';
 
 export const unstable_settings = {
   initialRouteName: '(tabs)',

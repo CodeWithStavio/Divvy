@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import Animated, { FadeInLeft } from 'react-native-reanimated';
 import { moderateScale, verticalScale, scale } from '~/utils/scaling';
 import { Activity } from '~/firestore';
-import { useTheme } from '~/ThemeContext';
+import { useTheme } from '~/utils/ThemeContext';
 
 interface ActivityItemProps {
     item: Activity;

@@ -27,7 +27,7 @@ import Animated, {
     Easing,
 } from 'react-native-reanimated';
 
-import { useTheme } from '../../ThemeContext';
+import { useTheme } from '../../utils/ThemeContext';
 import { auth, db } from '../../firebaseConfig';
 import { Group, Expense, calculateSettlements, Activity } from '../../firestore';
 import GroupItem from '../../components/MainScreenComponents/GroupItem';

@@ -18,7 +18,7 @@ import {
   Dimensions,
 } from 'react-native';
 
-import { useTheme } from '../../ThemeContext';
+import { useTheme } from '../../utils/ThemeContext';
 import { db, auth } from '../../firebaseConfig';
 import { updateGroup, Group } from '../../firestore';
 

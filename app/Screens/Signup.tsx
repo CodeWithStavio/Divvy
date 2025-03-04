@@ -23,7 +23,7 @@ import {
 } from 'react-native';
 import CountryPicker, { Country, CountryCode } from 'react-native-country-picker-modal';
 
-import { useTheme } from '../../ThemeContext';
+import { useTheme } from '../../utils/ThemeContext';
 import { db } from '../../firebaseConfig';
 import { isUsernameAvailable } from '../../firestore';
 

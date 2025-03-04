@@ -18,7 +18,7 @@ import {
 } from 'react-native';
 import Modal from 'react-native-modal';
 
-import { useTheme } from '../../ThemeContext';
+import { useTheme } from '../../utils/ThemeContext';
 import { auth } from '../../firebaseConfig';
 import { 
   createExpense, 

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text } from 'react-native';
 import { moderateScale, verticalScale } from '~/utils/scaling';
-import { useTheme } from '~/ThemeContext';
+import { useTheme } from '~/utils/ThemeContext';
 import TypewriterText from '~/components/MainScreenComponents/TypewriterText';
 
 interface WelcomeTextProps {

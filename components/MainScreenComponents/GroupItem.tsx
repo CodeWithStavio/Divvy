@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import Animated, { FadeInRight } from 'react-native-reanimated';
 import { moderateScale, verticalScale, scale } from '~/utils/scaling';
 import { Group } from '~/firestore';
-import { useTheme } from '~/ThemeContext';
+import { useTheme } from '~/utils/ThemeContext';
 
 interface GroupItemProps {
     item: Group;
