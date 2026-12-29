@@ -1,28 +1,7 @@
-# Divvy Project
+# Divvy
 
-Divvy is a comprehensive solution designed to manage and streamline your tasks and projects efficiently. It offers a user-friendly interface, robust features, and seamless integration with various tools to enhance productivity and collaboration.
+Divvy is a React Native app for splitting expenses with friends. It uses Expo and Firebase to track who paid, what each person owes and which balances have been settled.
 
-## Features
-- Task Management
-- Project Tracking
-- Team Collaboration
-- Reporting and Analytics
+[Explore Mustafa Alhassny’s Divvy case study](https://www.stavio.dev/work/divvy) to try splitting a group bill with more than one payer.
 
-## Getting Started
-To get started with Divvy, follow the installation instructions and explore the documentation for detailed guidance on using the platform.
-
-<!-- /C:/muz/Divvy/index.html -->
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Divvy</title>
-    <!-- ...existing code... -->
-</head>
-<body>
-    <!-- ...existing code... -->
-    <img src="assets/Group 6.svg" alt="Group 6">
-    <!-- ...existing code... -->
-</body>
-</html>
+![Divvy app preview](assets/Group%206.svg)
